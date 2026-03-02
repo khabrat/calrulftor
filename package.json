@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "build:wp": "npm run build && node -e \"const fs=require('fs'); const p='wordpress-plugin/assets/'; fs.mkdirSync(p,{recursive:true}); fs.copyFileSync('dist/calculator.js',p+'calculator.js'); const css=fs.existsSync('dist/calculator.css')?'dist/calculator.css':'dist/calculator.index.css'; fs.copyFileSync(css,p+'calculator.css');\"",
+    "build:wp": "npm run build && node -e \"const fs=require('fs'); const p='wordpress-plugin/'; fs.mkdirSync(p,{recursive:true}); fs.copyFileSync('dist/calculator.js',p+'calculator.js'); const css=fs.existsSync('dist/calculator.css')?'dist/calculator.css':'dist/calculator.index.css'; fs.copyFileSync(css,p+'calculator.css');\"",
+    "plugin:zip": "npm run build:wp && node scripts/create-plugin-zip.cjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

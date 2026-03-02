@@ -22,6 +22,7 @@ export function IngredientAdder({ onAdd, compact }: IngredientAdderProps) {
     if (!product || amount <= 0) return;
     onAdd(product, amount, unit);
     setAmount(100);
+    setProduct(null);
   };
 
   return (
